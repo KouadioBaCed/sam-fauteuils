@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(rm -f src/App.tsx src/components/Cart.tsx src/components/ChairCard.tsx src/components/CheckoutModal.tsx src/components/Header.tsx src/lib/supabase.ts)",
+      "Bash(rmdir src/lib)",
+      "Bash(npx tsc *)",
+      "Bash(node -e \"const l = require\\('lucide-react'\\); console.log\\(Object.keys\\(l\\).filter\\(k => /instagra|facebo/i.test\\(k\\)\\).slice\\(0,20\\)\\)\")",
+      "Bash(node -e \"const l = require\\('lucide-react'\\); console.log\\(Object.keys\\(l\\).slice\\(0,30\\)\\); console.log\\('-version-'\\); console.log\\(require\\('lucide-react/package.json'\\).version\\)\")",
+      "Bash(node -e \"const l = require\\('lucide-react'\\); console.log\\(Object.keys\\(l\\).filter\\(k => /insta|face|social/i.test\\(k\\)\\)\\)\")",
+      "Bash(npm run *)",
+      "Bash(rm -f src/features/auth/store/authStore.ts)",
+      "Bash(rmdir src/features/auth/store)"
+    ]
+  }
+}

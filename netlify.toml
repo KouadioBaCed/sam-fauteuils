@@ -1,0 +1,24 @@
+# Netlify configuration for SAM Fauteuils
+
+[build]
+  command   = "npm run build"
+  publish   = "dist"
+
+# Use a recent LTS Node version. Netlify defaults to an older one which
+# trips up some packages — pinning avoids surprises.
+[build.environment]
+  NODE_VERSION = "20"
+
+# Single-page-app fallback: every unknown URL serves index.html with a 200
+# so React Router can take over. Without this, refreshing /admin/produits
+# (or any deep link) returns the Netlify 404 page.
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200
+
+# Long-cache the immutable hashed assets Vite emits.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
